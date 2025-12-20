@@ -8,12 +8,10 @@ import com.library.management.system.student_library_management_system.requestdt
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.querydsl.QPageRequest;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class StudentService {
@@ -21,75 +19,98 @@ public class StudentService {
     @Autowired
     private StudentRepository studentRepository;
 
-    public String addStudent(StudentRequestDto StudentRequestDto){
+    // SAVE STUDENT
+    public String addStudent(StudentRequestDto dto) {
 
         Student student = new Student();
-        student.setName(StudentRequestDto.getName());
-        student.setEmail(StudentRequestDto.getEmail());
-        student.setAddress(StudentRequestDto.getAddress());
-        student.setGender(StudentRequestDto.getGender());
-        student.setDept(StudentRequestDto.getDept());
-        student.setSem(StudentRequestDto.getSem());
-        student.setDob(StudentRequestDto.getDob());
-        student.setMobile(StudentRequestDto.getMobile());
+        student.setName(dto.getName());
+        student.setEmail(dto.getEmail());
+        student.setAddress(dto.getAddress());
+        student.setGender(dto.getGender());
+        student.setDept(dto.getDept());
+        student.setSem(dto.getSem());
+        student.setDob(dto.getDob());
+        student.setMobile(dto.getMobile());
 
         Card card = new Card();
-
         card.setCardStatus(CardStatus.ACTIVE);
         card.setExpiryDate(LocalDate.now().plusYears(3).toString());
         card.setStudent(student);
-        student.setCard((card));
+
+        student.setCard(card);
 
         studentRepository.save(student);
         return "Student saved successfully";
     }
-    public Student findStudentById(int id){
-        Optional<Student> studentOptional = studentRepository.findById(id);
-        if(studentOptional.isPresent()){
-            return studentOptional.get();
-        }else{
-            throw new RuntimeException("Student with id : "+id+" is not found");
-        }
-    }
-    public List<Student> findAll(){
-        List<Student> studentList = studentRepository.findAll();
-        return studentList;
+
+    // FIND BY ID
+    public Student findStudentById(int id) {
+        return studentRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Student with id " + id + " not found"));
     }
 
-    //if you only do pagination use this
-    /*public List<Student> findAllPage(int pageNo, int pageSize){
-        List<Student> studentList = studentRepository.findAll(PageRequest.of(pageNo, pageSize)).getContent();
-        return studentList;
-
+    // FIND ALL
+    public List<Student> findAll() {
+        return studentRepository.findAll();
     }
-     */
-    //if you do both pagination and sorting use this
-    public List<Student> findAllPage(int pageNo, int pageSize){
-        List<Student> studentList = studentRepository.findAll(PageRequest.of(pageNo, pageSize, Sort.by("email"))).getContent();
-        return studentList;
 
+    // PAGINATION + SORTING
+    public List<Student> findAllPage(int pageNo, int pageSize) {
+        return studentRepository
+                .findAll(PageRequest.of(pageNo, pageSize, Sort.by("email")))
+                .getContent();
     }
-    public String deletedById(int id){
+
+    // DELETE
+    public String deletedById(int id) {
+        findStudentById(id);
         studentRepository.deleteById(id);
-        return "Student deleted with id : " +id;
+        return "Student deleted with id : " + id;
     }
-    public String updateStudentPut(int id, StudentRequestDto studentRequestDto) {
+
+    // UPDATE
+    public String updateStudentPut(int id, StudentRequestDto dto) {
+
         Student student = findStudentById(id);
-        if (student != null) {
-            student.setName(studentRequestDto.getName());
-            student.setEmail(studentRequestDto.getEmail());
-            student.setAddress(studentRequestDto.getAddress());
-            student.setGender(studentRequestDto.getGender());
-            student.setDept(studentRequestDto.getDept());
-            student.setSem(studentRequestDto.getSem());
-            student.setDob(studentRequestDto.getDob());
-            student.setMobile(studentRequestDto.getMobile());
 
-            studentRepository.save(student);
-            return "Student updated succesfully!";
-        }else {
-            return "Student not found hence cannot update";
-        }
+        student.setName(dto.getName());
+        student.setEmail(dto.getEmail());
+        student.setAddress(dto.getAddress());
+        student.setGender(dto.getGender());
+        student.setDept(dto.getDept());
+        student.setSem(dto.getSem());
+        student.setDob(dto.getDob());
+        student.setMobile(dto.getMobile());
+
+        studentRepository.save(student);
+        return "Student updated successfully";
     }
 
+    // FIND BY EMAIL (EXACT)
+    public Student findStudentByEmail(String email){
+        return studentRepository.findStudentByEmail(email); // returns null if not found
+    }
+
+    // FIND BY EMAIL MATCH (LIKE)
+    public List<Student> findStudentByEmailMatch(String email){
+
+        if (email == null || email.trim().length() < 2) {
+            return List.of(); // prevents 500 error
+        }
+
+        return studentRepository.findStudentByEmailMatch(email);
+    }
+
+    public List<Student> findStudentByDept(String dept){
+        return studentRepository.findStudentByDept(dept);
+    }
+
+    public List<Student> findStudentByDeptOrSem(String dept, String sem){
+        return studentRepository.findStudentByDeptOrSem(dept, sem);
+    }
+
+    public List<Student> findStudentByDeptAndSem(String dept, String sem){
+        return studentRepository.findStudentByDeptAndSem(dept, sem);
+    }
 }

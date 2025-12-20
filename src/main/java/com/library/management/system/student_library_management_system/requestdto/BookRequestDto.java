@@ -1,83 +1,35 @@
 package com.library.management.system.student_library_management_system.requestdto;
 
 import com.library.management.system.student_library_management_system.enums.Category;
-import jakarta.persistence.Column;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 
 public class BookRequestDto {
 
     private String title;
     private String publisherName;
-    private String getPublishedDate;
     private int pages;
     private boolean availability;
     private Category category;
     private String rackNo;
-
     private int cardId;
 
-    public String getTitle() {
-        return title;
-    }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+    public String getPublisherName() { return publisherName; }
+    public void setPublisherName(String publisherName) { this.publisherName = publisherName; }
 
-    public String getPublisherName() {
-        return publisherName;
-    }
+    public int getPages() { return pages; }
+    public void setPages(int pages) { this.pages = pages; }
 
-    public void setPublisherName(String publisherName) {
-        this.publisherName = publisherName;
-    }
+    public boolean isAvailability() { return availability; }
+    public void setAvailability(boolean availability) { this.availability = availability; }
 
-    public String getGetPublishedDate() {
-        return getPublishedDate;
-    }
+    public Category getCategory() { return category; }
+    public void setCategory(Category category) { this.category = category; }
 
-    public void setGetPublishedDate(String getPublishedDate) {
-        this.getPublishedDate = getPublishedDate;
-    }
+    public String getRackNo() { return rackNo; }
+    public void setRackNo(String rackNo) { this.rackNo = rackNo; }
 
-    public int getPages() {
-        return pages;
-    }
-
-    public void setPages(int pages) {
-        this.pages = pages;
-    }
-
-    public boolean isAvailability() {
-        return availability;
-    }
-
-    public void setAvailability(boolean availability) {
-        this.availability = availability;
-    }
-
-    public Category getCategory() {
-        return category;
-    }
-
-    public void setCategory(Category category) {
-        this.category = category;
-    }
-
-    public String getRackNo() {
-        return rackNo;
-    }
-
-    public void setRackNo(String rackNo) {
-        this.rackNo = rackNo;
-    }
-
-    public int getCardId() {
-        return cardId;
-    }
-
-    public void setCardId(int cardId) {
-        this.cardId = cardId;
-    }
+    public int getCardId() { return cardId; }
+    public void setCardId(int cardId) { this.cardId = cardId; }
 }

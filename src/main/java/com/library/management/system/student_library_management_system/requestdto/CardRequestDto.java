@@ -1,21 +1,10 @@
 package com.library.management.system.student_library_management_system.requestdto;
 
-import jakarta.persistence.Column;
-
-public class CardRequestDt0 {
+public class CardRequestDto {
 
     private String cardStatus;
     private String expiryDate;
-
     private int studentId;
-
-    public int getStudentId() {
-        return studentId;
-    }
-
-    public void setStudentId(int studentId) {
-        this.studentId = studentId;
-    }
 
     public String getCardStatus() {
         return cardStatus;
@@ -31,5 +20,13 @@ public class CardRequestDt0 {
 
     public void setExpiryDate(String expiryDate) {
         this.expiryDate = expiryDate;
+    }
+
+    public int getStudentId() {
+        return studentId;
+    }
+
+    public void setStudentId(int studentId) {
+        this.studentId = studentId;
     }
 }

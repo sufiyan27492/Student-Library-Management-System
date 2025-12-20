@@ -3,54 +3,91 @@ package com.library.management.system.student_library_management_system.controll
 import com.library.management.system.student_library_management_system.model.Student;
 import com.library.management.system.student_library_management_system.requestdto.StudentRequestDto;
 import com.library.management.system.student_library_management_system.service.StudentService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collections;
 import java.util.List;
 
 @RestController
 @RequestMapping("/student/apis")
 public class StudentController {
 
+    private static final Logger logger =
+            LoggerFactory.getLogger(StudentController.class);
+
     @Autowired
     private StudentService studentService;
 
+    // SAVE
     @PostMapping("/save")
-    public String saveStudent(@RequestBody StudentRequestDto studentRequestDto){
-
+    public String saveStudent(@RequestBody StudentRequestDto studentRequestDto) {
         return studentService.addStudent(studentRequestDto);
-
     }
+
+    // FIND BY ID
     @GetMapping("/findById/{id}")
-    public Object findStudentById(@PathVariable int id) {
-        try {
-            Student student = studentService.findStudentById(id);
-            return student;
-        } catch (Exception e) {
-            System.out.println("Eception occured : " + e.getMessage());
-            return "Eception occured : " + e.getMessage();
-        }
+    public Student findStudentById(@PathVariable int id) {
+        return studentService.findStudentById(id);
     }
 
+    // FIND BY PAGE
     @GetMapping("/findByPage")
-    public List<Student> findAllByPage(@RequestParam int pageNo, @RequestParam int pageSize){
-        List<Student> studentList = studentService.findAllPage(pageNo, pageSize);
-        return studentList;
+    public Object findAllByPage(@RequestParam int pageNo,
+                                @RequestParam int pageSize) {
+        return studentService.findAllPage(pageNo, pageSize);
     }
 
+    // FIND ALL
     @GetMapping("/findAll")
-    public List<Student> findAll(){
-        List<Student> studentsList = studentService.findAll();
-        return studentsList;
+    public List<Student> findAll() {
+        return studentService.findAll();
     }
+
+    // DELETE
     @DeleteMapping("/delete/{id}")
-    public String deleteStudentById(@PathVariable int id){
-        String response = studentService.deletedById(id);
-        return response;
+    public String deleteStudentById(@PathVariable int id) {
+        return studentService.deletedById(id);
     }
+
+    // UPDATE
     @PutMapping("/update/{id}")
-    public String updateStudentPut(@PathVariable int id, @RequestBody StudentRequestDto studentRequestDto){
-       String response =  studentService.updateStudentPut(id, studentRequestDto);
-        return response;
+    public String updateStudentPut(@PathVariable int id,
+                                   @RequestBody StudentRequestDto studentRequestDto) {
+        return studentService.updateStudentPut(id, studentRequestDto);
+    }
+
+    // FIND BY EMAIL (exact)
+    @GetMapping("/findByEmail")
+    public Student getStudentByEmail(@RequestParam String email){
+        return studentService.findStudentByEmail(email);
+    }
+
+    // FIND BY EMAIL MATCH (LIKE)
+    @GetMapping("/findByEmailMatch")
+    public List<Student> getStudentByEmailMatch(@RequestParam String email) {
+        return studentService.findStudentByEmailMatch(email);
+    }
+
+    // FIND BY DEPT
+    @GetMapping("/findByDept")
+    public List<Student> getStudentByDept(@RequestParam String dept){
+        return studentService.findStudentByDept(dept);
+    }
+
+    // FIND BY DEPT OR SEM
+    @GetMapping("/findByDeptOrSem")
+    public List<Student> getStudentByDeptOrSem(@RequestParam String dept,
+                                               @RequestParam String sem){
+        return studentService.findStudentByDeptOrSem(dept, sem);
+    }
+
+    // FIND BY DEPT AND SEM
+    @GetMapping("/findByDeptAndSem")
+    public List<Student> getStudentByDeptAndSem(@RequestParam String dept,
+                                                @RequestParam String sem){
+        return studentService.findStudentByDeptAndSem(dept, sem);
     }
 }
